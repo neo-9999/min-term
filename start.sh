@@ -22,7 +22,7 @@ elif [ "$(id -u)" -eq 0 ]; then
     (
       export DEBIAN_FRONTEND=noninteractive
       apt-get update && apt-get install -y --no-install-recommends \
-        vim nano curl wget unzip \
+        vim nano curl wget unzip ca-certificates\
         procps net-tools iputils-ping iproute2 dnsutils lsof htop \
       && rm -rf /var/lib/apt/lists/*
     ) >/tmp/apt-install.log 2>&1 &
