@@ -293,7 +293,7 @@ wss.on('connection', (ws) => {
                             cols: termCols,
                             rows: termRows,
                             cwd: __dirname,
-                            env: { ...process.env, TERM: 'xterm-256color' }
+                            env: { ...process.env, TERM: 'xterm-256color' , SHELL: shellBin }
                         });
 
                         shell.onData((data) => {
