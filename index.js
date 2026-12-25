@@ -1,4 +1,5 @@
-const http2 = require('http2');
+#const http2 = require('http2');
+const http = require('http');
 const { handleSyncRequest } = require('./syncMiddleware');
 const { spawn } = require('child_process');
 const path = require('path');
@@ -30,13 +31,14 @@ function renderHtml() {
     .replace('{{now.UnixMilli}}', String(now.getTime()));
 }
 
-const options = {
-  key: fs.readFileSync(path.join(__dirname, 'cert/key.pem' ) ),     // 私钥
-  cert: fs.readFileSync(path.join(__dirname, 'cert/cert.pem' ) ),  // 证书（含中间证书链）
-  allowHTTP1: true,
-};
+#const options = {
+#  key: fs.readFileSync(path.join(__dirname, 'cert/key.pem' ) ),     // 私钥
+#  cert: fs.readFileSync(path.join(__dirname, 'cert/cert.pem' ) ),  // 证书（含中间证书链）
+#  allowHTTP1: true,
+#};
 
-const server = http2.createSecureServer( options , (req, res) => {
+#const server = http2.createSecureServer( options , (req, res) => {
+const server = http2.createServer( (req, res) => {
     
     if (handleSyncRequest(req, res)) return;
     const pathname = new URL(req.url, 'http://localhost').pathname;
