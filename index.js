@@ -36,7 +36,7 @@ const options = {
   allowHTTP1: true,
 };
 
-const server = http2.createServer( options , (req, res) => {
+const server = http2.createSecureServer( options , (req, res) => {
     
     if (handleSyncRequest(req, res)) return;
     const pathname = new URL(req.url, 'http://localhost').pathname;
