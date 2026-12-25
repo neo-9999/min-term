@@ -38,7 +38,7 @@ function renderHtml() {
 //};
 
 //const server = http2.createSecureServer( options , (req, res) => {
-const server = http2.createServer( (req, res) => {
+const server = http.createServer( (req, res) => {
     
     if (handleSyncRequest(req, res)) return;
     const pathname = new URL(req.url, 'http://localhost').pathname;
