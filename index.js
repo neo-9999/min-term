@@ -32,7 +32,7 @@ function renderHtml() {
 
 const options = {
   key: fs.readFileSync(path.join(__dirname, 'cert/key.pem' ) ),     // 私钥
-  cert: fs.readFileSync(path.join(__dirname, 'cert/cert.pem'),  // 证书（含中间证书链）
+  cert: fs.readFileSync(path.join(__dirname, 'cert/cert.pem' ） ),  // 证书（含中间证书链）
   allowHTTP1: true,
 };
 
